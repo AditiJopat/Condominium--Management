@@ -98,7 +98,7 @@ def features():
 def contact():
     return render_template('contact.html')  # Sports page
 
-app.route('/newsletter')
+@app.route('/newsletter')
 def newsletter():
     return render_template('newsletter.html')
 
