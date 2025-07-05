@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Activities at Athashri</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="cultural.css">
+<style>
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6ea2ef;
+    --text-color: #213547;
+    --bg-light: #f8f9fa;
+    --bg-dark: #242424;
+}
+.navbar {
+    font-size: 1.2rem;
+    background-color: #007bff; /* Blue background for the navbar */
+  }
+  
+  .navbar-nav .nav-link {
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    position: relative;
+    display: inline-block;
+    transition: color 0.3s ease;
+  }
+  
+  .navbar-nav .nav-link:hover {
+    color: #ffd700; /* Gold color on hover */
+  }
+  
+  .navbar-nav .nav-link::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #ffd700; /* Gold color for underline */
+    transition: width 0.3s;
+    margin: 0 auto; /* Center the underline */
+  }
+  
+  .navbar-nav .nav-link:hover::after {
+    width: 100%; /* Full underline on hover */
+  }
+  
+  .navbar-nav .nav-link.active {
+    color: #ffd700; /* Gold color for active link */
+  }
+  
+  .navbar-nav .nav-link.active::after {
+    width: 100%; /* Keep underline for active link */
+  }
+  
+  .navbar-brand {
+    color: #ffffff; /* White color for the brand */
+    font-size: 1.5rem; /* Slightly larger font size for brand */
+    font-weight: bold; /* Bold brand text */
+    text-transform: uppercase; /* Uppercase brand text */
+  }
+  
+  .navbar-toggler-icon {
+    background-color: #ffffff; /* White color for the toggle icon */
+  }
+  
+  /* Make navbar text more readable on mobile */
+  @media (max-width: 767px) {
+    .navbar-nav .nav-link {
+      font-size: 1rem; /* Slightly smaller text on mobile */
+      padding: 0.5rem; /* Adjust padding for smaller screens */
+    }
+  }
+  .hero-section {
+    position: relative;
+    height: 70vh; /* Adjust the height as needed */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px; /* Rounded corners for the section */
+    margin: 70px; /* Optional margin for spacing */
+  }
+  
+  .video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Prevent interaction with the iframe */
+    z-index: -1; /* Place video behind content */
+    overflow: hidden;
+    border-radius: 20px; /* Rounded corners for the video container */
+  }
+  
+  .video-background iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160%; /* Scale up to cover black bars */
+    height: 160%; /* Scale up to cover black bars */
+    transform: translate(-50%, -50%);
+    border: none;
+    object-fit: cover; /* Ensure the video fully covers the container */
+  }
+  
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    background: url("cultural.jpg") center/cover;
+    color: white;
+    padding: 120px 0;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-section p {
+    font-size: 1.4rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Features Section */
+.feature-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    height: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.feature-list li {
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+}
+
+.feature-list i {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(13, 110, 253, 0.9));
+    color: white;
+    padding: 4rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+.overlay span {
+    font-size: 1.2rem;
+    font-weight: 500;
+    display: block;
+    text-align: center;
+}
+
+/* Contact Section */
+.contact-section {
+    background-color: var(--bg-light);
+}
+
+.contact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contact-card h2 {
+    color: var(--primary-color);
+}
+
+.contact-card address p,
+.contact-card .operating-hours p {
+    margin-bottom: 0.5rem;
+}
+
+.contact-card i {
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+}
+
+/* Accessibility Toolbar */
+.accessibility-toolbar {
+    position: fixed !important;
+    top: 20%;
+    right: 7px !important;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.accessibility-toolbar button {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.accessibility-toolbar button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    background-color: #0056b3;
+}
+
+/* Button Specific Colors */
+#increaseTextSize { background-color: var(--primary-color); }
+#decreaseTextSize { background-color: var(--secondary-color); }
+#textToSpeech { background-color: #ffc107; }
+#stopSpeech { background-color: #dc3545; }
+#voiceCommand { background-color: #0dcaf0; }
+#emergencyButton { background-color: #dc3545; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-section p {
+        font-size: 1.1rem;
+    }
+    
+    .feature-card {
+        margin-bottom: 1rem;
+    }
+    
+    .contact-card {
+        padding: 1.5rem;
+    }
+    
+    .accessibility-toolbar {
+        right: 5px !important;
+    }
+    
+    .accessibility-toolbar button {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+}</style>
+</head>
+
+
+
+<!-- Pop-up Notification -->
+<div id="popup" class="popup-container">
+    <div class="popup-content">
+        <!-- Close Button (cross mark) -->
+        <button id="close-popup" class="close-btn">&times;</button>
+        <!-- Poster Image -->
+        <img src="{{ url_for('static', filename='images/poster.jpg') }}" alt="Poster" class="popup-poster">
+    </div>
+</div>
+
+<!-- Link to custom JS -->
+<script src="{{ url_for('static', filename='js/custom.js') }}"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+<body>
+   <!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top" style="background-color: #007bff; width: 100%">
+    <div class="container-fluid">
+      <a class="navbar-brand text-white fw-bold" href="#">ATHASHRI</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" style="color: white;"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link text-white active" aria-current="page" href="{{ url_for('home') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('about') }}">About us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('features') }}">Features</a> <!-- No backend route needed -->
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#gallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('login') }}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('gym') }}">Gym</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('swim') }}">Swimming</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('game') }}">Games</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('cult') }}">Culture</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#testimonials">Testimonials</a> <!-- No backend route needed -->
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="#contact">Contact</a> <!-- No backend route needed -->
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{{ url_for('feedback') }}">Feedback</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+
+  <!-- Hero Section with Background YouTube Video -->
+<!-- Hero Section with Background YouTube Video -->
+<div class="hero-section">
+    <div class="video-background">
+      <iframe
+        src="https://www.youtube.com/embed/q187_RqDcFg"
+        frameborder="0"
+        allow="autoplay; fullscreen; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="content text-center text-white">
+      <h1>Welcome to Athashri Baner Block 'B'</h1>
+      <p>Experience the essence of community living.</p>
+    </div>
+  </div>
+  
+
+    <div id="accessibilityToolbar" class="accessibility-toolbar">
+        <button id="increaseTextSize" class="btn btn-primary btn-sm me-2">A+</button>
+        <button id="decreaseTextSize" class="btn btn-primary btn-sm me-2">A-</button>
+        <button id="textToSpeech" class="btn btn-primary btn-sm me-2"><i class="bi bi-volume-up"></i></button>
+        <button id="stopSpeech" class="btn btn-danger btn-sm me-2"><i class="bi bi-stop-circle"></i></button>
+        <button id="voiceCommand" class="btn btn-primary btn-sm"><i class="bi bi-mic"></i></button>
+        <button id="emergencyButton" class="btn btn-danger btn-sm mt-3" title="Call Emergency Number">
+            <i class="bi bi-telephone-forward"></i>
+        </button>
+    </div>
+
+    <main>
+        <section id="features" class="features-section py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Our Cultural Programs</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="feature-card annual-events">
+                            <h3>Annual Festivals</h3>
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="bi bi-music-note-beamed"></i>
+                                    <strong>Anandgan:</strong> Exclusive cultural festival featuring competitions in dance, music, and drama
+                                </li>
+                                <li>
+                                    <i class="bi bi-people-fill"></i>
+                                    <strong>Ganrang:</strong> Flagship festival connecting multiple Athashri communities
+                                </li>
+                                <li>
+                                    <i class="bi bi-trophy"></i>
+                                    <strong>Competitions:</strong> Various artistic categories for active participation
+                                </li>
+                                <li>
+                                    <i class="bi bi-stars"></i>
+                                    <strong>Celebrations:</strong> Festival celebrations and cultural performances
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card monthly-events">
+                            <h3>Monthly Activities</h3>
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="bi bi-calendar-event"></i>
+                                    <strong>Regular Programs:</strong> Local artist performances and workshops
+                                </li>
+                                <li>
+                                    <i class="bi bi-mic"></i>
+                                    <strong>Guest Lectures:</strong> Talks on diverse topics by experts
+                                </li>
+                                <li>
+                                    <i class="bi bi-easel"></i>
+                                    <strong>Workshops:</strong> Interactive sessions on various art forms
+                                </li>
+                                <li>
+                                    <i class="bi bi-chat-square-text"></i>
+                                    <strong>Community Events:</strong> Social gatherings and cultural exchanges
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Event Gallery</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="gallery-item">
+                            <img src="{{ url_for('static', filename='images/cultural1.jpg') }}" class="img-fluid rounded shadow">
+                            <div class="overlay">
+                                <span>Classical Dance Performance</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gallery-item">
+                            <img src="{{ url_for('static', filename='images/cultural2.jpg') }}" class="img-fluid rounded shadow">
+                            <div class="overlay">
+                                <span>Musical Evening</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gallery-item">
+                            <img src="{{ url_for('static', filename='images/cultural3.jpg') }}" class="img-fluid rounded shadow">
+                            <div class="overlay">
+                                <span>Art Workshop</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gallery-item">
+                            <img src="{{ url_for('static', filename='images/cultural4.jpg') }}" class="img-fluid rounded shadow">
+                            <div class="overlay">
+                                <span>Theater Production</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gallery-item">
+                            <img src="{{ url_for('static', filename='images/cultural5.jpg') }}" class="img-fluid rounded shadow">
+                            <div class="overlay">
+                                <span>Festival Celebrations</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gallery-item">
+                            <img src="{{ url_for('static', filename='images/cultural6.jpg') }}" class="img-fluid rounded shadow">
+                            <div class="overlay">
+                                <span>Community Event</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 mx-auto">
+                        <div class="contact-card text-center">
+                            <h2 class="mb-4">Join Our Cultural Events</h2>
+                            <address class="mb-4">
+                                <p><i class="bi bi-geo-alt"></i> Athashri Vadodara</p>
+                                <p>Village Sakariya, Near Ghanshyampura Village,</p>
+                                <p>Vaghodia, Off Ajwa Road, Vadodara - 390 019</p>
+                                <p><i class="bi bi-telephone"></i> +91 8239 073 719</p>
+                            </address>
+                            <div class="operating-hours">
+                                <h3 class="h5 mb-3">Event Schedule</h3>
+                                <p>Monthly Events: Check bulletin board for schedule</p>
+                                <p>Annual Festivals: As per calendar announcements</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-white py-4" style="background-color: #0d6efd;">
+        <div class="container text-center">
+            <p>&copy; 2024 Athashri Baner Block B. All rights reserved.</p>
+            <div>
+                <a href="#" class="text-white"><i class="bi bi-facebook me-3"></i></a>
+                <a href="#" class="text-white"><i class="bi bi-twitter me-3"></i></a>
+                <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cultural.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeNavigation();
+        initializeGallery();
+        initializeAccessibility();
+        initializeScrollEffects();
+        initializeEmergencyButton();
+    });
+    
+    function initializeNavigation() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    }
+    
+    function initializeGallery() {
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const caption = this.querySelector('.overlay span').textContent;
+                
+                const modal = document.createElement('div');
+                modal.className = 'modal fade';
+                modal.innerHTML = `
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <img src="${img.src}" class="img-fluid" alt="${img.alt}">
+                                <div class="overlay" style="opacity: 1">
+                                    <span>${caption}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                const modalInstance = new bootstrap.Modal(modal);
+                modalInstance.show();
+                
+                modal.addEventListener('hidden.bs.modal', () => {
+                    modal.remove();
+                });
+            });
+        });
+    }
+    
+    function initializeAccessibility() {
+        let currentFontSize = 18;
+        const body = document.body;
+        
+        document.getElementById('increaseTextSize')?.addEventListener('click', () => {
+            currentFontSize = Math.min(24, currentFontSize + 2);
+            body.style.fontSize = `${currentFontSize}px`;
+        });
+        
+        document.getElementById('decreaseTextSize')?.addEventListener('click', () => {
+            currentFontSize = Math.max(14, currentFontSize - 2);
+            body.style.fontSize = `${currentFontSize}px`;
+        });
+        
+        let speechUtterance = null;
+        
+        document.getElementById('textToSpeech')?.addEventListener('click', () => {
+            if (!speechUtterance) {
+                speechUtterance = new SpeechSynthesisUtterance(document.querySelector('main').textContent);
+                speechUtterance.lang = 'en-US';
+                speechUtterance.rate = 0.9;
+                speechSynthesis.speak(speechUtterance);
+            }
+        });
+        
+        document.getElementById('stopSpeech')?.addEventListener('click', () => {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                speechUtterance = null;
+            }
+        });
+    }
+    
+    function initializeScrollEffects() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.feature-card, .gallery-item, .contact-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+        
+        const backToTop = document.createElement('button');
+        backToTop.id = 'backToTop';
+        backToTop.innerHTML = '<i class="bi bi-arrow-up"></i>';
+        backToTop.style.cssText = `
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        `;
+        
+        document.body.appendChild(backToTop);
+        
+        window.onscroll = () => {
+            backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+        };
+        
+        backToTop.onclick = () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+    }
+    
+    function initializeEmergencyButton() {
+        document.getElementById('emergencyButton')?.addEventListener('click', function() {
+            const emergencyNumber = '+917989841960';
+            window.location.href = `tel:${emergencyNumber}`;
+        });
+    }</script>
+</body>
+
+</html>

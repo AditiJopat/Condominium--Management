@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter Submission</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        form label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+            color: #555;
+        }
+
+        form input, form textarea, form button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        form button {
+            background: #800000;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        form button:hover {
+            background: #a00000;
+        }
+
+        .error, .success {
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .error {
+            background: #e74c3c;
+        }
+
+        .success {
+            background: #27ae60;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Newsletter Submission</h2>
+
+        <form id="newsletterForm">
+            <label for="title">Newsletter Title:</label>
+            <input type="text" id="title" name="title" required>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" rows="5" required></textarea>
+
+            <label for="image">Upload Image:</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+
+            <label for="publish_date">Publish Date:</label>
+            <input type="date" id="publish_date" name="publish_date" required>
+
+            <button type="submit">Submit Newsletter</button>
+
+            <div class="error" id="errorMsg">Please fill in all fields!</div>
+            <div class="success" id="successMsg">Newsletter submitted successfully!</div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("newsletterForm").addEventListener("submit", function (event) {
+            event.preventDefault(); // Prevent form from submitting normally
+            
+            // Get form values
+            const title = document.getElementById("title").value.trim();
+            const description = document.getElementById("description").value.trim();
+            const image = document.getElementById("image").files.length;
+            const publishDate = document.getElementById("publish_date").value;
+
+            const errorMsg = document.getElementById("errorMsg");
+            const successMsg = document.getElementById("successMsg");
+
+            // Simple form validation
+            if (!title || !description || !image || !publishDate) {
+                errorMsg.style.display = "block";
+                successMsg.style.display = "none";
+            } else {
+                errorMsg.style.display = "none";
+                successMsg.style.display = "block";
+
+                // Reset form
+                document.getElementById("newsletterForm").reset();
+            }
+        });
+    </script>
+</body>
+</html>

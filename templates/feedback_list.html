@@ -1,0 +1,29 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Feedback</th>
+            <th>Attachment</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in feedback_entries %}
+        <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.email }}</td>
+            <td>{{ row.feedback }}</td>
+            <td>
+                {% if row.attachment %}
+                    <!-- Links for Viewing and Downloading Attachments -->
+                    <a href="{{ url_for('uploaded_file', filename=row.attachment) }}" target="_blank">View Attachment</a>
+                    |
+                    <a href="{{ url_for('uploaded_file', filename=row.attachment) }}" download="{{ row.attachment }}">Download Attachment</a>
+                {% else %}
+                    No Attachment
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

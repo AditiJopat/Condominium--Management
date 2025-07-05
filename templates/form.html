@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Newsletter</title>
+</head>
+<body>
+<h1>Create Your Newsletter</h1>
+<h1>If you see this, the template is working!</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <label>Title:</label><br>
+    <input type="text" name="title" required><br><br>
+
+    <label>Content:</label><br>
+    <textarea name="content" rows="5" cols="40" required></textarea><br><br>
+
+    <label>Footer Text:</label><br>
+    <input type="text" name="footer" required><br><br>
+
+    <label>Upload Banner Image:</label><br>
+    <input type="file" name="image" accept="image/*" required><br><br>
+
+    <input type="submit" value="Generate Newsletter">
+</form>
+</body>
+</html>
